@@ -1,3 +1,85 @@
+# ClocktailOC_4_Ada: an unofficial RTX 40 fork of Clocktail
+
+**This is not my project.** Clocktail was created by **James Zhong** and is maintained by him and its contributors at
+**[swaggypatrol/Clocktail](https://github.com/swaggypatrol/Clocktail)**. Everything that makes it work is their work
+and their discovery: reading and writing the driver's voltage–frequency curve, the safety checks, the broker service,
+the stress and lab tests, the tuning method and the documentation below. This fork rides on all of that. It changes a
+few lines so the same tool will open an RTX 40 card, and writes down what testing on one RTX 4090 showed.
+
+The original licence (MIT, copyright James Zhong) applies unchanged. If you find Clocktail useful, star and follow
+the original.
+
+## Which one should I use?
+
+| Your graphics card | Use |
+|---|---|
+| RTX 50 series (5090, 5080, 5070 …) | **The original**, [swaggypatrol/Clocktail](https://github.com/swaggypatrol/Clocktail). This fork adds nothing for you. |
+| RTX 40 series (4090, 4080, 4070 …) | **This fork.** The original stops when it sees an RTX 40 card, because it was built and tested for RTX 50. |
+| Anything older | Neither. |
+
+The RTX 40 changes have been offered back to the original as
+[pull request #25](https://github.com/swaggypatrol/Clocktail/pull/25). If the author takes them in, use the original
+for RTX 40 as well, and this fork will be retired.
+
+## What's different from the original, in plain English
+
+- **It lets RTX 40 cards in.** Before doing anything, Clocktail checks which generation of graphics card you have and
+  stops if it isn't RTX 50. This fork teaches that check to also accept RTX 40. That's the only change to how the
+  program works: about 50 lines of code, plus tests.
+- **Every other safety check is the same.** It still makes sure it's talking to exactly the card it identified, and
+  still reads every change back from the driver to confirm it took effect.
+- **It comes with notes from a real RTX 4090** ([docs/ada-field-notes.md](docs/ada-field-notes.md)): what worked, what
+  didn't, and what to be careful with.
+
+Nothing else is rewritten. The tools, the method and the manual are the original author's.
+
+## What to expect on an RTX 40 card
+
+Tested on **one card only**: an ASUS ROG Strix RTX 4090. Other RTX 40 cards will open, but nobody has tested them yet.
+
+**Worked on that 4090:**
+- Reading the card: clocks, voltages, power and temperatures.
+- Editing the voltage–frequency curve, undervolting with a clock cap, and changing the power limit.
+- The memory offset.
+- The built-in stress and lab tests.
+- Saving a daily profile that is applied automatically.
+
+That card's final settings passed 3DMark stress tests, 20 minutes of Memtest Vulkan and an 8-hour AI workload.
+
+**Be careful with:**
+- **Automatic memory tuning (`tune_memory`).** It tests memory in the mode AI and compute programs use. Games run the
+  memory 250 MHz faster on a 4090, so its recommended setting crashed in a graphics test. Take about 250 off its
+  recommendation. Then check with [Memtest Vulkan](https://github.com/GpuZelenograd/memtest_vulkan), stopping at
+  the first error, and play real games before keeping it. Details: field notes, section 2.
+- **Automatic uncore tuning (`tune_uncore`)** doesn't start on RTX 40. Setting the XBAR offset by hand works.
+- **Some labels are wrong on RTX 40.** "Tested on RTX 50", and MSVDD shown as "unreadable" (RTX 40 doesn't have it).
+  They are cosmetic.
+- **The C01 stress test** needs an RTX 50 and reports itself unavailable.
+
+Overclocking and undervolting can crash your PC and, at worst, damage hardware. The software is provided as is, with
+no warranty (see the licence).
+
+## Installing this fork
+
+There is no one-line installer for the fork. The `npx clocktail` command in the original README below installs the
+original, which refuses RTX 40 cards. To install this fork you build it yourself:
+
+1. Install the [.NET 10 SDK](https://dotnet.microsoft.com/download) and [git](https://git-scm.com/).
+2. `git clone https://github.com/DroptheHammer/ClocktailOC_4_Ada` (the `main` branch carries the RTX 40 change).
+3. Build the bundle and install it with `build\install-local.ps1`, following
+   [docs/game-test.md → Installation](docs/game-test.md#installation). Run it with `-Plan` first to see what it will
+   change. It backs up what it replaces, and `-Rollback` undoes it.
+4. Point your MCP client at `%LocalAppData%\Programs\Clocktail\clocktail-mcp.exe` (add `--full` for every tool) and
+   ask it to run `card_report`.
+
+**Problems with RTX 40 support:** please open an issue **here**, not on the original project. The original author
+doesn't support this fork.
+
+---
+
+*Everything below is the original Clocktail README by James Zhong, unchanged. Where it says RTX 50, that is what the
+original supports.*
+
 # Clocktail
 
 English | [简体中文](README.zh-CN.md) · [Changes since v0.9.9 and rollback instructions](docs/releases/v0.10.0.md)

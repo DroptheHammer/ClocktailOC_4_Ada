@@ -1,3 +1,19 @@
+# ClocktailOC_4_Ada：Clocktail 的非官方 RTX 40 分支
+
+**这不是我的项目。** Clocktail 由 **James Zhong** 创建，并由他和其他贡献者在
+**[swaggypatrol/Clocktail](https://github.com/swaggypatrol/Clocktail)** 维护。驱动电压／频率曲线的读写、安全检查、broker 服务、
+测试与调校方法以及下面的全部文档，都是原作者团队的工作和发现。本分支只改了几行代码，让同一个工具能打开 RTX 40 显卡，
+并记录了在一张 RTX 4090 上的测试结果（[docs/ada-field-notes.md](docs/ada-field-notes.md)，英文）。
+
+- RTX 50 用户请使用**原项目**，本分支对你没有任何新增。
+- RTX 40 用户可以使用本分支。仅在一张华硕 ROG Strix RTX 4090 上测试过。
+- 这些改动已通过 [PR #25](https://github.com/swaggypatrol/Clocktail/pull/25) 提交给原项目。如果原作者合并，请改用原项目。
+- 原许可证（MIT，版权归 James Zhong）不变。分支的问题请在本仓库提 issue，不要打扰原项目。
+
+更多说明（英文）见 [README.md](README.md)。以下是原项目的中文 README，未作改动。
+
+---
+
 # Clocktail
 
 [English](README.md) | 简体中文 · [v0.9.9 之后的改动和回滚步骤（英文）](docs/releases/v0.10.0.md)
